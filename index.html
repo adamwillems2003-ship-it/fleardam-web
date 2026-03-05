@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fleaRdam | urban culture & community</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="/assets/logo.png" alt="fleaRdam"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span
+                style="display:none; font-family:var(--font-heading); font-size:1.5rem; font-weight:900;">fleaRdam</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <button class="btn-signup"
+                onclick="document.querySelector('#signup').scrollIntoView({behavior:'smooth'})">Sign Up</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="section hero" id="signup">
+            <div class="hero-content reveal">
+                <h1>fleaRdam</h1>
+                <p class="subtitle">transforming weekend culture</p>
+
+                <div class="signup-container">
+                    <h3>Vendor Sign-Up</h3>
+                    <form id="signup-form">
+                        <div class="form-grid">
+                            <input type="text" name="fullName" placeholder="Full Name" required>
+                            <input type="text" name="instagram" placeholder="Instagram Handle">
+                            <input type="email" name="email" placeholder="Email Address" required>
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
+
+                            <select name="sellingDays" id="days-select" required>
+                                <option value="" disabled selected>Which day(s) will you be selling?</option>
+                                <option value="saturday">Saturday</option>
+                                <option value="sunday">Sunday</option>
+                                <option value="both">Both Days (15% OFF)</option>
+                            </select>
+
+                            <input type="text" name="items" placeholder="Primary items for sale" required>
+
+                            <select name="student" id="student-select" required>
+                                <option value="" disabled selected>Are you currently a student?</option>
+                                <option value="yes">Yes (Discount Applied)</option>
+                                <option value="no">No</option>
+                            </select>
+
+                            <select name="stallType" id="stall-type-select" required>
+                                <option value="" disabled selected>Market stall location type</option>
+                                <option value="premium">Premium</option>
+                                <option value="mid">Mid-range</option>
+                                <option value="value">Value</option>
+                            </select>
+                        </div>
+
+                        <div id="price-display"
+                            style="margin-bottom: 1rem; font-weight: 700; color: var(--color-accent-yellow); font-size: 1.2rem;">
+                            Total: €0.00
+                        </div>
+
+                        <div id="payment-element">
+                            <!-- Stripe Elements will be inserted here -->
+                            <p style="color:rgba(255,255,255,0.5); font-size:0.8rem; margin-top:1rem;">Stripe Payment
+                                Element Loading...</p>
+                        </div>
+
+                        <div class="form-footer">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="newsletter"> Inform me about future fleaRdam events
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="terms" required> I consent to fleaRdam terms and conditions
+                            </label>
+                            <button type="submit" class="btn-signup" style="width:100%; margin-top:1rem;">Complete
+                                Registration</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="hero-video-bg">
+                <video autoplay muted loop playsinline>
+                    <source src="/assets/IMG_4375.MOV" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="reveal">
+                <h2 class="section-title">Community First</h2>
+                <p class="large-text">
+                    fleaRdam is more than a market. It's an urban sanctuary for creators, foodies, and music lovers.
+                    Our mission is transforming weekend culture in Rotterdam, building a space where everyone belongs.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section gallery">
+            <h2 class="section-title reveal">The Vibe</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal"><img src="/assets/IMG_4334.jpg" alt="Market vibe 1"></div>
+                <div class="gallery-item reveal"><img src="/assets/IMG_4346.jpg" alt="Market vibe 2"></div>
+                <div class="gallery-item reveal"><img src="/assets/IMG_4356.jpg" alt="Market vibe 3"></div>
+                <div class="gallery-item reveal"><img src="/assets/IMG_4370.jpg" alt="Market vibe 4"></div>
+                <div class="gallery-item reveal"><img src="/assets/IMG_4376 (1).jpg" alt="Market vibe 5"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Instagram</a>
+                <a href="mailto:info@fleardam.com">Contact Us</a>
+            </div>
+            <p>&copy; 2026 fleaRdam. Gritty but clean.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+</body>
+
+</html>
